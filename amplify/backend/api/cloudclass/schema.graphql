@@ -1,0 +1,52 @@
+type Course @model @auth(rules: [
+  # Owner (người tạo) có toàn quyền
+  { allow: owner },
+  # Bất kỳ ai trong nhóm "Instructors" đều có thể Đọc (để quản lý)
+  { allow: groups, groups: ["Instructors"], operations: [read] },
+  # Bất kỳ ai trong nhóm "Students" đều có thể Đọc (để xem catalog)
+  { allow: groups, groups: ["Students"], operations: [read] }
+]) {
+  id: ID!
+  title: String!
+  description: String
+  thumbnailUrl: String
+  modules: [Module] @hasMany(indexName: "byCourse", fields: ["id"])
+  enrollments: [Enrollment] @hasMany(indexName: "byCourse", fields: ["id"])
+}
+
+# Tương tự Course, Instructors và Students đều có thể đọc
+type Module @model @auth(rules: [
+  { allow: owner },
+  { allow: groups, groups: ["Instructors"], operations: [read] },
+  { allow: groups, groups: ["Students"], operations: [read] }
+]) {
+  id: ID!
+  title: String!
+  course: Course @belongsTo(fields: ["courseID"])
+  courseID: ID! @index(name: "byCourse")
+  videoUrl: String
+  contentText: String
+}
+
+# Bảng trung gian
+type Enrollment @model @auth(rules: [
+  # Owner (tức là HỌC VIÊN) có thể Tạo, Đọc, Xóa enrollment CỦA CHÍNH HỌ
+  { allow: owner, operations: [create, read, delete] },
+  # Giảng viên có thể ĐỌC enrollment (để xem danh sách lớp)
+  { allow: groups, groups: ["Instructors"], operations: [read] }
+]) {
+  id: ID!
+  progress: Float
+  userID: ID! @index(name: "byUser")
+  user: User @belongsTo(fields: ["userID"])
+  courseID: ID! @index(name: "byCourse")
+  course: Course @belongsTo(fields: ["courseID"])
+}
+
+# User giữ nguyên, chỉ owner (chính user đó) mới được sửa thông tin của mình
+type User @model @auth(rules: [{ allow: owner }]) {
+  id: ID!
+  username: String!
+  email: String!
+  enrolledCourses: [Enrollment] @hasMany(indexName: "byUser", fields: ["id"])
+}

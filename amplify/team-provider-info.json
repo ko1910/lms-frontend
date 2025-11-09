@@ -1,0 +1,54 @@
+{
+  "dev": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-cloudclass-dev-78892-authRole",
+      "UnauthRoleArn": "arn:aws:iam::809808214300:role/amplify-cloudclass-dev-78892-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::809808214300:role/amplify-cloudclass-dev-78892-authRole",
+      "Region": "ap-southeast-1",
+      "DeploymentBucketName": "amplify-cloudclass-dev-78892-deployment",
+      "UnauthRoleName": "amplify-cloudclass-dev-78892-unauthRole",
+      "StackName": "amplify-cloudclass-dev-78892",
+      "StackId": "arn:aws:cloudformation:ap-southeast-1:809808214300:stack/amplify-cloudclass-dev-78892/4eae30d0-bbc7-11f0-a2f1-0ae23b102009",
+      "AmplifyAppId": "d3ui6du6t8ries",
+      "AuthTriggerTemplateURL": "https://s3.amazonaws.com/amplify-cloudclass-dev-78892-deployment/amplify-cfn-templates/auth/auth-trigger-cloudformation-template.json"
+    },
+    "categories": {
+      "auth": {
+        "cloudclassf565629a": {},
+        "userPoolGroups": {}
+      },
+      "api": {
+        "cloudclass": {},
+        "AdminQueries": {}
+      },
+      "storage": {
+        "lmsstoreage": {}
+      },
+      "hosting": {
+        "amplifyhosting": {
+          "appId": "d3ui6du6t8ries",
+          "type": "manual"
+        }
+      },
+      "function": {
+        "cloudclassf565629aDefineAuthChallenge": {
+          "deploymentBucketName": "amplify-cloudclass-dev-78892-deployment",
+          "s3Key": "amplify-builds/cloudclassf565629aDefineAuthChallenge-6f324662713739623047-build.zip"
+        },
+        "cloudclassf565629aCreateAuthChallenge": {
+          "deploymentBucketName": "amplify-cloudclass-dev-78892-deployment",
+          "s3Key": "amplify-builds/cloudclassf565629aCreateAuthChallenge-5a5434464b5053375847-build.zip"
+        },
+        "cloudclassf565629aVerifyAuthChallengeResponse": {
+          "RECAPTCHASECRET": "",
+          "deploymentBucketName": "amplify-cloudclass-dev-78892-deployment",
+          "s3Key": "amplify-builds/cloudclassf565629aVerifyAuthChallengeResponse-2b494f54766a3778584d-build.zip"
+        },
+        "AdminQueries9de9a0ee": {
+          "deploymentBucketName": "amplify-cloudclass-dev-78892-deployment",
+          "s3Key": "amplify-builds/AdminQueries9de9a0ee-44636248726a4a706a55-build.zip"
+        }
+      }
+    }
+  }
+}
